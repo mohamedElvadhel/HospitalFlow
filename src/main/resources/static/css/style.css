@@ -1,0 +1,35 @@
+body {
+    background-color: #f5f7fa;
+}
+
+.sidebar {
+    min-height: 100vh;
+    width: 250px;
+}
+
+.content {
+    flex-grow: 1;
+    padding: 25px;
+}
+
+.layout-container {
+    display: flex;
+}
+
+.card {
+    border: none;
+    border-radius: 15px;
+}
+
+.table {
+    background: white;
+}
+
+.nav-link {
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.nav-link:hover {
+    background-color: rgba(255,255,255,0.1);
+}
