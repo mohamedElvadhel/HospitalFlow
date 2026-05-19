@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Patient Details')}"></head>
+
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="layout-container">
+
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+    <div class="content">
+
+        <div class="card shadow p-4">
+
+            <h2 class="mb-4">
+
+                Patient Details 👨‍⚕️
+
+            </h2>
+
+            <h4 th:text="${patient.nomComplet}"></h4>
+
+            <p>
+
+                Téléphone:
+                <strong th:text="${patient.telephone}"></strong>
+
+            </p>
+
+            <p>
+
+                Sexe:
+                <strong th:text="${patient.sexe}"></strong>
+
+            </p>
+
+        </div>
+
+        <div class="card shadow p-4 mt-4">
+
+            <h3 class="mb-4">
+
+                Historique Admissions 📋
+
+            </h3>
+
+            <table class="table table-bordered">
+
+                <thead class="table-dark">
+
+                <tr>
+
+                    <th>Date</th>
+                    <th>Service</th>
+                    <th>Statut</th>
+
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                <tr th:each="a : ${patient.admissions}">
+
+                    <td th:text="${#temporals.format(a.dateAdmission,'dd/MM/yyyy HH:mm')}"></td>
+
+                    <td th:text="${a.serviceHospitalier.nom}"></td>
+
+                    <td th:text="${a.statut}"></td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

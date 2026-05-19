@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Services')}"></head>
+
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div class="layout-container">
+
+    <div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+    <div class="content">
+
+        <div class="d-flex justify-content-between mb-4">
+
+            <h2>Services Hospitaliers 🏥</h2>
+
+            <a th:href="@{/services/new}"
+               class="btn btn-primary">
+
+                Add Service
+
+            </a>
+
+        </div>
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-dark">
+
+            <tr>
+
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Description</th>
+                <th>Actif</th>
+                <th>Actions</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            <tr th:each="s : ${services}">
+
+                <td th:text="${s.id}"></td>
+
+                <td th:text="${s.nom}"></td>
+
+                <td th:text="${s.description}"></td>
+
+                <td>
+
+                    <span class="badge bg-success"
+                          th:if="${s.actif}">
+                        ACTIVE
+                    </span>
+
+                    <span class="badge bg-danger"
+                          th:unless="${s.actif}">
+                        INACTIVE
+                    </span>
+
+                </td>
+
+                <td>
+
+                    <a th:href="@{/services/{id}/edit(id=${s.id})}"
+                       class="btn btn-warning btn-sm">
+
+                        Edit
+
+                    </a>
+
+                    <a th:href="@{/services/{id}/delete(id=${s.id})}"
+                       class="btn btn-danger btn-sm">
+
+                        Delete
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>
